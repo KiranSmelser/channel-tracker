@@ -4,7 +4,7 @@ import csv
 import json
 from pathlib import Path
 
-from amma_pipeline.pipeline import _build_processed_run
+from channel_tracker_pipeline.pipeline import _build_processed_run
 
 
 def _read_csv(path: Path) -> list[dict[str, str]]:

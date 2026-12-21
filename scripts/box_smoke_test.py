@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Permission and round-trip smoke test for the Amma Box service account.
+"""Permission and round-trip smoke test for the Channel Tracker Box service account.
 
 The script intentionally avoids logging credentials, access tokens, item names,
 or downloaded file contents. All synthetic uploads are deleted, including when
@@ -108,11 +108,11 @@ def keychain_secret() -> str:
         )
     except (OSError, subprocess.CalledProcessError) as exc:
         raise SmokeTestError(
-            "Could not retrieve the Amma Box client secret from macOS Keychain"
+            "Could not retrieve the Channel Tracker Box client secret from macOS Keychain"
         ) from exc
     secret = result.stdout.rstrip("\r\n")
     if not secret:
-        raise SmokeTestError("The Amma Box client secret in Keychain is empty")
+        raise SmokeTestError("The Channel Tracker Box client secret in Keychain is empty")
     return secret
 
 
@@ -124,6 +124,9 @@ def load_settings(project_root: Path) -> Settings:
 
     def required(name: str) -> str:
         value = os.environ.get(name) or values.get(name, "")
+        if not value and name.startswith("BOX_CHANNEL_TRACKER_"):
+            legacy = name.replace("BOX_CHANNEL_TRACKER_", "BOX_AMMA_", 1)
+            value = os.environ.get(legacy) or values.get(legacy, "")
         if not value:
             raise SmokeTestError(f"Missing required configuration variable: {name}")
         return value
@@ -138,11 +141,11 @@ def load_settings(project_root: Path) -> Settings:
         client_id=required("BOX_CLIENT_ID"),
         client_secret=client_secret,
         enterprise_id=required("BOX_ENTERPRISE_ID"),
-        raw_folder_id=required("BOX_AMMA_RAW_FOLDER_ID"),
-        identifiers_folder_id=required("BOX_AMMA_IDENTIFIERS_FOLDER_ID"),
-        processed_folder_id=required("BOX_AMMA_PROCESSED_FOLDER_ID"),
-        documentation_folder_id=required("BOX_AMMA_DOCUMENTATION_FOLDER_ID"),
-        reports_folder_id=required("BOX_AMMA_REPORTS_FOLDER_ID"),
+        raw_folder_id=required("BOX_CHANNEL_TRACKER_RAW_FOLDER_ID"),
+        identifiers_folder_id=required("BOX_CHANNEL_TRACKER_IDENTIFIERS_FOLDER_ID"),
+        processed_folder_id=required("BOX_CHANNEL_TRACKER_PROCESSED_FOLDER_ID"),
+        documentation_folder_id=required("BOX_CHANNEL_TRACKER_DOCUMENTATION_FOLDER_ID"),
+        reports_folder_id=required("BOX_CHANNEL_TRACKER_REPORTS_FOLDER_ID"),
     )
 
 
@@ -319,15 +322,15 @@ def main() -> int:
             if isinstance(expected_size, int) and len(downloaded) != expected_size:
                 raise SmokeTestError("Downloaded raw test file size did not match metadata")
             hashlib.sha256(downloaded).digest()
-            with tempfile.NamedTemporaryFile(prefix="amma-box-", delete=True) as handle:
+            with tempfile.NamedTemporaryFile(prefix="channel-tracker-box-", delete=True) as handle:
                 handle.write(downloaded)
                 handle.flush()
             record("download_raw_file", "passed", len(downloaded))
         else:
             record("download_raw_file", "skipped", "no file available")
 
-        synthetic = b"Synthetic Amma Box permission smoke test. No participant data.\n"
-        test_name = f"amma-box-smoke-{secrets.token_hex(12)}.txt"
+        synthetic = b"Synthetic Channel Tracker Box permission smoke test. No participant data.\n"
+        test_name = f"channel-tracker-box-smoke-{secrets.token_hex(12)}.txt"
         for label in ("processed", "reports"):
             uploaded_file_id = multipart_upload(
                 token, settings.folders[label], test_name, synthetic

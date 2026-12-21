@@ -1,7 +1,7 @@
-# Amma Study Pipeline
+# Channel Tracker Pipeline
 
 This repository contains the reproducible, Box-backed preprocessing and patient
-reporting pipeline for the Amma seizure-diary study. Study data and credentials
+reporting pipeline for the Channel Tracker study using the Amma seizure diary. Study data and credentials
 are intentionally excluded from Git. Box is the durable system of record; the
 pipeline uses private operating-system temporary directories and does not retain
 raw, identifiable, processed, or report data in the repository.
@@ -14,6 +14,9 @@ source .venv/bin/activate
 python -m pip install '.[dev]'
 ```
 
+Existing `BOX_AMMA_*` folder settings remain supported. New configurations use
+`BOX_CHANNEL_TRACKER_*`. Keep the existing Keychain identifiers for compatibility.
+
 ## Verify Box access
 
 After configuring `.env` and storing the client secret in the macOS login
@@ -24,7 +27,7 @@ run the permission smoke test:
 python scripts/box_smoke_test.py
 ```
 
-The test authenticates as the Amma service account, verifies access to the five
+The test authenticates as the Channel Tracker service account, verifies access to the five
 configured folders, exercises upload/download/checksum/delete round trips in
 `Processed` and `Patient Reports`, confirms that the other folders reject
 writes, and checks root isolation. It never prints credentials, Box item names,
@@ -40,13 +43,13 @@ an older raw export with a new Box version. List the available explicit input
 IDs with:
 
 ```bash
-amma-pipeline box-inputs --env-file .env
+channel-tracker-pipeline box-inputs --env-file .env
 ```
 
 Process one explicitly selected pair of Box files with:
 
 ```bash
-amma-pipeline process-box \
+channel-tracker-pipeline process-box \
   --workbook-file-id BOX_RAW_FILE_ID \
   --demographics-file-id BOX_DEMOGRAPHICS_FILE_ID \
   --env-file .env
@@ -99,7 +102,7 @@ Generate one PDF per participant per calendar month from an explicit processed
 Box run and demographics file, then validate and publish the report set:
 
 ```bash
-amma-pipeline generate-reports-box \
+channel-tracker-pipeline generate-reports-box \
   --source-run-id SOURCE_RUN_ID \
   --demographics-file-id BOX_DEMOGRAPHICS_FILE_ID \
   --env-file .env

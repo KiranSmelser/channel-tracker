@@ -1,4 +1,4 @@
-"""Box input retrieval and transactional publication for Amma study runs."""
+"""Box input retrieval and transactional publication for Channel Tracker study runs."""
 
 from __future__ import annotations
 
@@ -390,7 +390,7 @@ class BoxStudyStorage:
         parent_folder_id: str,
         payload: dict[str, object],
     ) -> None:
-        with tempfile.TemporaryDirectory(prefix="amma-box-latest-") as temp_dir:
+        with tempfile.TemporaryDirectory(prefix="channel-tracker-box-latest-") as temp_dir:
             latest_path = Path(temp_dir) / "latest.json"
             latest_path.write_text(
                 json.dumps(payload, indent=2, sort_keys=True) + "\n",
@@ -533,7 +533,7 @@ class BoxStudyStorage:
         manifest_item = self._one_named_child(source_run.item_id, "run_manifest.json")
         if not manifest_item or manifest_item.item_type != "file":
             raise BoxStorageError("Source processed run manifest is missing in Box")
-        with tempfile.TemporaryDirectory(prefix="amma-source-run-") as temp_dir:
+        with tempfile.TemporaryDirectory(prefix="channel-tracker-source-run-") as temp_dir:
             path = Path(temp_dir) / "run_manifest.json"
             record = self.download_input(
                 manifest_item.item_id,

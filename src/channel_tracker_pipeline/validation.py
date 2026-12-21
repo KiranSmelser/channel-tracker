@@ -1,4 +1,4 @@
-"""Required QC checks for an Amma preprocessing run."""
+"""Required QC checks for a Channel Tracker preprocessing run."""
 
 from __future__ import annotations
 

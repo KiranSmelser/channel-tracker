@@ -9,10 +9,10 @@ from pathlib import Path
 
 import pytest
 
-from amma_pipeline.box_config import BoxSettings
-from amma_pipeline.pipeline import run_box_pipeline, run_box_report_pipeline
-from amma_pipeline.reporting import validate_report_set
-from amma_pipeline.storage import (
+from channel_tracker_pipeline.box_config import BoxSettings
+from channel_tracker_pipeline.pipeline import run_box_pipeline, run_box_report_pipeline
+from channel_tracker_pipeline.reporting import validate_report_set
+from channel_tracker_pipeline.storage import (
     BoxFileRecord,
     BoxItemRecord,
     BoxStorageError,
