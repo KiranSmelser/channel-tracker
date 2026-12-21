@@ -3,9 +3,9 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "amma-study-pipeline"
+name = "channel-tracker-pipeline"
 version = "0.4.0"
-description = "Reproducible preprocessing pipeline for Amma study exports"
+description = "Reproducible preprocessing pipeline for Channel Tracker study exports"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
@@ -19,7 +19,7 @@ dev = [
 ]
 
 [project.scripts]
-amma-pipeline = "amma_pipeline.cli:main"
+channel-tracker-pipeline = "channel_tracker_pipeline.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

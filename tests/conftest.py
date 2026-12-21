@@ -26,7 +26,7 @@ def synthetic_inputs(tmp_path: Path):
             [
                 ["Extract date (UTC)", "2026-09-02 20:30:00"],
                 ["Requested by", "study@example.edu"],
-                ["Study", "Synthetic Amma Study"],
+                ["Study", "Synthetic Channel Tracker study"],
             ],
         )
         _add_sheet(

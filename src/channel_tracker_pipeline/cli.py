@@ -1,4 +1,4 @@
-"""Command-line interface for the Amma processing pipeline."""
+"""Command-line interface for the Channel Tracker processing pipeline."""
 
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ from .storage import BoxStudyStorage
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="amma-pipeline")
+    parser = argparse.ArgumentParser(prog="channel-tracker-pipeline")
     parser.add_argument("--version", action="version", version=__version__)
     subcommands = parser.add_subparsers(dest="command", required=True)
 

@@ -1,4 +1,4 @@
-"""Secure configuration loading for the Amma Box integration."""
+"""Secure configuration loading for the Channel Tracker Box integration."""
 
 from __future__ import annotations
 
@@ -72,11 +72,11 @@ def _keychain_secret(service: str, account: str) -> str:
         )
     except (OSError, subprocess.CalledProcessError) as exc:
         raise BoxConfigurationError(
-            "Could not retrieve the Amma Box client secret from macOS Keychain"
+            "Could not retrieve the Channel Tracker Box client secret from macOS Keychain"
         ) from exc
     secret = result.stdout.rstrip("\r\n")
     if not secret:
-        raise BoxConfigurationError("The Amma Box client secret in Keychain is empty")
+        raise BoxConfigurationError("The Channel Tracker Box client secret in Keychain is empty")
     return secret
 
 
@@ -90,6 +90,9 @@ def load_box_settings(env_file: str | Path = ".env") -> BoxSettings:
 
     def required(name: str) -> str:
         value = configured(name)
+        if not value and name.startswith("BOX_CHANNEL_TRACKER_"):
+            legacy = name.replace("BOX_CHANNEL_TRACKER_", "BOX_AMMA_", 1)
+            value = os.environ.get(legacy) or values.get(legacy, "")
         if not value:
             raise BoxConfigurationError(
                 f"Missing required Box configuration variable: {name}"
@@ -106,10 +109,10 @@ def load_box_settings(env_file: str | Path = ".env") -> BoxSettings:
     return BoxSettings(
         client_id=required("BOX_CLIENT_ID"),
         enterprise_id=required("BOX_ENTERPRISE_ID"),
-        raw_folder_id=required("BOX_AMMA_RAW_FOLDER_ID"),
-        identifiers_folder_id=required("BOX_AMMA_IDENTIFIERS_FOLDER_ID"),
-        processed_folder_id=required("BOX_AMMA_PROCESSED_FOLDER_ID"),
-        documentation_folder_id=required("BOX_AMMA_DOCUMENTATION_FOLDER_ID"),
-        reports_folder_id=required("BOX_AMMA_REPORTS_FOLDER_ID"),
+        raw_folder_id=required("BOX_CHANNEL_TRACKER_RAW_FOLDER_ID"),
+        identifiers_folder_id=required("BOX_CHANNEL_TRACKER_IDENTIFIERS_FOLDER_ID"),
+        processed_folder_id=required("BOX_CHANNEL_TRACKER_PROCESSED_FOLDER_ID"),
+        documentation_folder_id=required("BOX_CHANNEL_TRACKER_DOCUMENTATION_FOLDER_ID"),
+        reports_folder_id=required("BOX_CHANNEL_TRACKER_REPORTS_FOLDER_ID"),
         client_secret=client_secret,
     )

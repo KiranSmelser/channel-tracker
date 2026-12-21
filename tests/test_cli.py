@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from amma_pipeline.cli import build_parser
+from channel_tracker_pipeline.cli import build_parser
 
 
 def test_cli_exposes_only_box_data_workflows() -> None:

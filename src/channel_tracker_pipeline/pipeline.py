@@ -215,7 +215,7 @@ def run_box_pipeline(
     """Process explicit Box inputs and publish without retaining local data."""
 
     box_storage = BoxStudyStorage(settings, gateway=gateway)
-    with tempfile.TemporaryDirectory(prefix="amma-box-inputs-") as temp_dir:
+    with tempfile.TemporaryDirectory(prefix="channel-tracker-box-inputs-") as temp_dir:
         temp_root = Path(temp_dir)
         os.chmod(temp_root, 0o700)
         workbook_path = temp_root / "amma_export.xlsx"
@@ -304,7 +304,7 @@ def run_box_report_pipeline(
         raise FileNotFoundError("Reporting script does not exist")
     runner = report_runner or _run_monthly_report_script
 
-    with tempfile.TemporaryDirectory(prefix="amma-box-reports-") as temp_dir:
+    with tempfile.TemporaryDirectory(prefix="channel-tracker-box-reports-") as temp_dir:
         temp_root = Path(temp_dir)
         os.chmod(temp_root, 0o700)
         processed_run_directory = temp_root / "processed-run"

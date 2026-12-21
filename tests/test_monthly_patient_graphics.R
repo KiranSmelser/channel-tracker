@@ -1,5 +1,5 @@
 source('scripts/monthly_patient_graphics.R')
-root <- tempfile('amma-report-check-')
+root <- tempfile('channel-tracker-report-check-')
 run_dir <- file.path(root, 'processed-run')
 dir.create(run_dir, recursive = TRUE)
 write_json(list(status='passed', run_id='test'), file.path(run_dir,'run_manifest.json'), auto_unbox=TRUE)

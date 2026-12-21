@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 
-DATA_DICTIONARY = """# Amma processed-data dictionary
+DATA_DICTIONARY = """# Channel Tracker processed-data dictionary
 
 ## General conventions
 
